@@ -160,12 +160,24 @@ BookMyShow/
 └── API_DOCUMENTATION.md
 ```
 
-## 🔒 Security Notes
+## 🔒 Security Configuration
 
-- The application uses Spring Security
-- Passwords should be properly hashed in production
-- Consider implementing JWT tokens for stateless authentication
-- Add proper authorization checks for admin endpoints
+### Development Mode (Current Setup)
+- **Authentication**: Disabled for easy testing
+- **CSRF Protection**: Disabled for REST API
+- **Configuration**: See `SecurityConfig.java`
+- All endpoints are publicly accessible without authentication
+
+### Production Recommendations
+Before deploying to production, implement:
+- ✅ JWT token-based authentication
+- ✅ OAuth2 integration
+- ✅ Role-based access control (RBAC)
+- ✅ Secure admin endpoints with proper authorization
+- ✅ Password hashing with BCrypt
+- ✅ HTTPS/TLS encryption
+- ✅ Rate limiting and API throttling
+- ✅ Input validation and sanitization
 
 ## 📝 Response Format
 
