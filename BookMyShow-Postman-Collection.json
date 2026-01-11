@@ -1,0 +1,259 @@
+{
+  "info": {
+    "name": "BookMyShow REST API",
+    "description": "Complete REST API collection for BookMyShow application",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "Add Region",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Mumbai\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/admin/region",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "admin", "region"]
+            }
+          }
+        },
+        {
+          "name": "Add Theater",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"theater_name\": \"PVR Cinemas\",\n  \"region_name\": \"Mumbai\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/admin/theater",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "admin", "theater"]
+            }
+          }
+        },
+        {
+          "name": "Add Screen",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"screen_name\": \"Screen 1\",\n  \"theater_name\": \"PVR Cinemas\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/admin/screen",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "admin", "screen"]
+            }
+          }
+        },
+        {
+          "name": "Add Seat",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"number\": \"A1\",\n  \"seatTypeName\": \"GOLD\",\n  \"screenName\": \"Screen 1\",\n  \"theaterName\": \"PVR Cinemas\",\n  \"row\": 1,\n  \"col\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/admin/seat",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "admin", "seat"]
+            }
+          }
+        },
+        {
+          "name": "Add Movie",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"movieName\": \"Inception\",\n  \"movieFeatures\": [\"2D\", \"3D\", \"IMAX\"]\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/admin/movie",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "admin", "movie"]
+            }
+          }
+        },
+        {
+          "name": "Add Show",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"movieName\": \"Inception\",\n  \"startTime\": \"2026-01-15T18:00:00\",\n  \"endTime\": \"2026-01-15T21:00:00\",\n  \"theaterName\": \"PVR Cinemas\",\n  \"screenName\": \"Screen 1\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/admin/show",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "admin", "show"]
+            }
+          }
+        },
+        {
+          "name": "Add User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/admin/user",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "admin", "user"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "User",
+      "item": [
+        {
+          "name": "User Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"john@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/user/login",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "user", "login"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Booking",
+      "item": [
+        {
+          "name": "Get All Movies",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/booking/movies",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "booking", "movies"]
+            }
+          }
+        },
+        {
+          "name": "Get Shows for Movie",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/booking/shows/Inception",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "booking", "shows", "Inception"]
+            }
+          }
+        },
+        {
+          "name": "Reserve Booking",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 1,\n  \"showId\": 1,\n  \"selectedSeatIds\": [1, 2, 3]\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/booking/reserve",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "booking", "reserve"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
