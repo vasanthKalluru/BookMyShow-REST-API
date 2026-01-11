@@ -33,8 +33,28 @@ public class BookMyShowApplication implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception{
+        // Create dummy data for testing the REST API
         createDummyData();
-        initateBooking();
+        
+        // Comment out interactive booking for REST API mode
+        // Uncomment the line below if you want console-based interaction
+        // initateBooking();
+        
+        System.out.println("\n\n========================================");
+        System.out.println("BookMyShow REST API Server Started!");
+        System.out.println("========================================");
+        System.out.println("API Base URL: http://localhost:8080/api");
+        System.out.println("\nAvailable Endpoints:");
+        System.out.println("  Admin API:   /api/admin/*");
+        System.out.println("  User API:    /api/user/*");
+        System.out.println("  Booking API: /api/booking/*");
+        System.out.println("\nDummy data has been created.");
+        System.out.println("You can now test the API using:");
+        System.out.println("  - cURL commands");
+        System.out.println("  - Postman (import BookMyShow-Postman-Collection.json)");
+        System.out.println("  - ./test-api.sh script");
+        System.out.println("\nSee API_DOCUMENTATION.md for complete API reference.");
+        System.out.println("========================================\n");
     }
 
     private void initateBooking() {
@@ -124,9 +144,9 @@ public class BookMyShowApplication implements CommandLineRunner {
     }
 
     private void addUsers() {
-        addUser("Vasanth","vasanthkalluru3519@gmail.com","Abcde123");
-        addUser("Sai Charan","vasanthkalluru3519@gmail.com","Abcde123");
-        addUser("Sai Charan","saicharan.kollapudi@gmail.com","Abcde123");
+        addUser("Vasanth","vasanthkalluru@gmail.com","Abcde123");
+        addUser("Sai Charan","vasanthkalluru@gmail.com","Abcde123");
+        addUser("Sai Charan","saicharan.kolla@gmail.com","Abcde123");
     }
 
     private void addUser(String name, String email, String password){
